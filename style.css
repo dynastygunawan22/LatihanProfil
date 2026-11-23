@@ -1,0 +1,394 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Header */
+header {
+    background-color: #b71c1c; /* Merah khas Telkom University */
+    color: #ffffff;
+    padding: 24px 30px;
+}
+
+header h1 {
+    font-size: 1.85rem;
+    font-weight: 700;
+}
+
+/* Navigasi */
+nav {
+    background-color: #ffebee;
+    padding: 12px 30px;
+    border-bottom: 1px solid #ffcdd2;
+}
+
+nav a {
+    color: #c62828;
+    text-decoration: none;
+    font-weight: 600;
+    margin-right: 15px;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: #801313;
+    text-decoration: underline;
+}
+
+/* Main Content */
+main {
+    padding: 30px;
+}
+
+section {
+    margin-bottom: 35px;
+}
+
+h2 {
+    font-size: 1.35rem;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 6px;
+}
+
+/* Tentang Saya Layout */
+.profile-container {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.profile-img-wrapper {
+    flex-shrink: 0;
+}
+
+.profile-img {
+    width: 170px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    border: 3px solid #ffffff;
+}
+
+.profile-bio {
+    flex: 1;
+    min-width: 280px;
+}
+
+.profile-bio p {
+    margin-bottom: 14px;
+    text-align: justify;
+}
+
+.hobbies-title {
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 6px;
+}
+
+ul {
+    padding-left: 20px;
+    margin-bottom: 15px;
+}
+
+li {
+    margin-bottom: 5px;
+}
+
+.social-links {
+    margin-top: 15px;
+}
+
+.social-links a {
+    display: inline-block;
+    background-color: #1976d2;
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-right: 8px;
+    transition: background 0.2s;
+}
+
+.social-links a.github {
+    background-color: #24292e;
+}
+
+.social-links a:hover {
+    opacity: 0.88;
+}
+
+/* API Status Badge & Filter */
+.section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 6px;
+    margin-bottom: 15px;
+}
+
+.section-header-row h2 {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+.api-badge {
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.api-badge.connected {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
+
+.api-badge.loading {
+    background-color: #fff8e1;
+    color: #f57f17;
+    border: 1px solid #ffecb3;
+}
+
+.api-badge.error {
+    background-color: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+}
+
+/* Jadwal Kuliah Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th {
+    background-color: #0d47a1;
+    color: #ffffff;
+    text-align: left;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+}
+
+td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 0.95rem;
+}
+
+tr:nth-child(even) {
+    background-color: #f9fbfd;
+}
+
+tr:hover {
+    background-color: #f1f5fa;
+}
+
+/* Tombol Toggle Jadwal */
+.schedule-controls {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn-toggle {
+    background-color: #212529;
+    color: #ffffff;
+    border: none;
+    padding: 8px 18px;
+    font-size: 0.9rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-toggle:hover {
+    background-color: #343a40;
+}
+
+.btn-secondary {
+    background-color: #0d47a1;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    font-size: 0.88rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #08306b;
+}
+
+.toggle-note {
+    font-size: 0.85rem;
+    color: #666;
+    font-style: italic;
+}
+
+/* Form Tambah Jadwal (POST /api/jadwal) */
+.add-schedule-box {
+    margin-top: 18px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 16px;
+}
+
+.add-schedule-box h3 {
+    font-size: 1rem;
+    color: #1e293b;
+    margin-bottom: 12px;
+}
+
+.inline-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr 1fr auto;
+    gap: 10px;
+    align-items: end;
+}
+
+@media (max-width: 680px) {
+    .inline-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.inline-field label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 4px;
+}
+
+.inline-field input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+
+.inline-field input:focus {
+    outline: none;
+    border-color: #0d47a1;
+}
+
+/* Form Kontak */
+.contact-form {
+    background-color: #fafafa;
+    padding: 20px;
+    border-radius: 6px;
+    border: 1px solid #eee;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #444;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #b71c1c;
+}
+
+.form-group input.error-input,
+.form-group textarea.error-input {
+    border-color: #d32f2f;
+    background-color: #ffebee;
+}
+
+/* Pesan Validasi Form */
+.form-alert {
+    padding: 12px 16px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.form-alert.alert-error {
+    background-color: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+}
+
+.form-alert.alert-success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
+
+button[type="submit"] {
+    background-color: #b71c1c;
+    color: #ffffff;
+    border: none;
+    padding: 10px 22px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button[type="submit"]:hover {
+    background-color: #8e1515;
+}
+
+/* Footer */
+footer {
+    background-color: #212529;
+    color: #ffffff;
+    text-align: left;
+    padding: 18px 30px;
+    font-size: 0.9rem;
+}
