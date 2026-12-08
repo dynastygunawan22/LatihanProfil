@@ -85,9 +85,12 @@
             );
         }
 
-        // Komponen Jadwal Kuliah yang mengambil data dari API NestJS
+        // Komponen Jadwal Kuliah yang mengambil data dari API NestJS + PostgreSQL (Prisma)
         function BagianJadwal() {
             const [jadwal, setJadwal] = useState([]);
+            const [page, setPage] = useState(1);
+            const [limit, setLimit] = useState(10);
+            const [meta, setMeta] = useState({ total: 0, page: 1, limit: 10, totalPages: 1 });
             const [loading, setLoading] = useState(true);
             const [apiError, setApiError] = useState('');
             const [tampilJadwal, setTampilJadwal] = useState(true);
@@ -98,19 +101,23 @@
             const [jamBaru, setJamBaru] = useState('');
             const [postFeedback, setPostFeedback] = useState(null);
 
-            const fetchJadwal = async () => {
+            const fetchJadwal = async (targetPage = page, targetLimit = limit) => {
                 setLoading(true);
                 setApiError('');
                 try {
-                    const response = await fetch(API_JADWAL_URL);
+                    const response = await fetch(`${API_JADWAL_URL}?page=${targetPage}&limit=${targetLimit}`);
                     if (!response.ok) {
                         throw new Error(`HTTP ${response.status} saat mengambil jadwal`);
                     }
-                    const data = await response.json();
-                    setJadwal(data);
+                    const result = await response.json();
+                    const rows = Array.isArray(result) ? result : (result.data || []);
+                    setJadwal(rows);
+                    if (result.meta) {
+                        setMeta(result.meta);
+                    }
                 } catch (err) {
                     setApiError(
-                        'Gagal terhubung ke API NestJS (http://localhost:3000/api/jadwal). Pastikan server profil-api sedang berjalan.'
+                        'Gagal terhubung ke API NestJS (http://localhost:3000/api/jadwal). Pastikan server profil-api dan PostgreSQL sedang berjalan.'
                     );
                 } finally {
                     setLoading(false);
@@ -118,8 +125,8 @@
             };
 
             useEffect(() => {
-                fetchJadwal();
-            }, []);
+                fetchJadwal(page, limit);
+            }, [page, limit]);
 
             const handleTambahJadwal = async (e) => {
                 e.preventDefault();
@@ -141,19 +148,19 @@
                     if (!response.ok) {
                         const pesan = Array.isArray(result.message)
                             ? result.message.join(', ')
-                            : result.message || 'Validasi gagal (400 Bad Request)';
-                        setPostFeedback({ tipe: 'error', teks: `Ditolak API (${response.status}): ${pesan}` });
+                            : result.message || 'Validasi gagal';
+                        setPostFeedback({ tipe: 'error', teks: `Ditolak Server (${response.status}): ${pesan}` });
                         return;
                     }
 
                     setPostFeedback({
                         tipe: 'success',
-                        teks: `Berhasil menambahkan jadwal "${result.mataKuliah}" (${result.hari}) melalui NestJS API!`,
+                        teks: `Berhasil menyimpan jadwal "${result.mataKuliah}" (${result.hari}) ke PostgreSQL via Prisma!`,
                     });
                     setHariBaru('');
                     setMkBaru('');
                     setJamBaru('');
-                    fetchJadwal();
+                    fetchJadwal(page, limit);
                 } catch (err) {
                     setPostFeedback({
                         tipe: 'error',
@@ -166,9 +173,9 @@
                 <section id="jadwal">
                     <div className="section-header-row">
                         <h2>Jadwal Kuliah</h2>
-                        {loading && <span className="api-badge loading">Memuat dari API NestJS...</span>}
+                        {loading && <span className="api-badge loading">Memuat dari PostgreSQL...</span>}
                         {!loading && !apiError && (
-                            <span className="api-badge connected">API NestJS Aktif (/api/jadwal)</span>
+                            <span className="api-badge connected">API NestJS + PostgreSQL Aktif</span>
                         )}
                         {!loading && apiError && (
                             <span className="api-badge error">API NestJS Terputus</span>
@@ -182,24 +189,64 @@
                     )}
 
                     {tampilJadwal && !loading && !apiError && (
-                        <table id="tabelJadwal">
-                            <thead>
-                                <tr>
-                                    <th>Hari</th>
-                                    <th>Mata Kuliah</th>
-                                    <th>Jam</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {jadwal.map((item) => (
-                                    <tr key={item.id ?? `${item.hari}-${item.mataKuliah}`}>
-                                        <td>{item.hari}</td>
-                                        <td>{item.mataKuliah}</td>
-                                        <td>{item.jam}</td>
+                        <>
+                            <table id="tabelJadwal">
+                                <thead>
+                                    <tr>
+                                        <th>Hari</th>
+                                        <th>Mata Kuliah</th>
+                                        <th>Jam</th>
                                     </tr>
-                                ))}
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                    {jadwal.map((item) => (
+                                        <tr key={item.id ?? `${item.hari}-${item.mataKuliah}`}>
+                                            <td>{item.hari}</td>
+                                            <td>{item.mataKuliah}</td>
+                                            <td>{item.jam}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+
+                            <div className="pagination-bar">
+                                <span>
+                                    Total: <strong>{meta.total}</strong> jadwal &bull; Halaman{' '}
+                                    <strong>{meta.page}</strong> dari <strong>{meta.totalPages}</strong>
+                                </span>
+                                <div className="pagination-actions">
+                                    <label htmlFor="limitSelect">Tampil:</label>
+                                    <select
+                                        id="limitSelect"
+                                        value={limit}
+                                        onChange={(e) => {
+                                            setLimit(Number(e.target.value));
+                                            setPage(1);
+                                        }}
+                                    >
+                                        <option value={3}>3 / hal</option>
+                                        <option value={5}>5 / hal</option>
+                                        <option value={10}>10 / hal</option>
+                                    </select>
+                                    <button
+                                        type="button"
+                                        className="btn-page"
+                                        disabled={page <= 1}
+                                        onClick={() => setPage((p) => Math.max(1, p - 1))}
+                                    >
+                                        &laquo; Prev
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="btn-page"
+                                        disabled={page >= meta.totalPages}
+                                        onClick={() => setPage((p) => Math.min(meta.totalPages, p + 1))}
+                                    >
+                                        Next &raquo;
+                                    </button>
+                                </div>
+                            </div>
+                        </>
                     )}
 
                     <div className="schedule-controls">
@@ -211,11 +258,11 @@
                         >
                             {tampilJadwal ? 'Sembunyikan jadwal' : 'Tampilkan jadwal'}
                         </button>
-                        <button type="button" className="btn-secondary" onClick={fetchJadwal}>
+                        <button type="button" className="btn-secondary" onClick={() => fetchJadwal(page, limit)}>
                             Muat Ulang dari API
                         </button>
                         <span className="toggle-note">
-                            &larr; jadwal diambil dinamis dari API NestJS (GET /api/jadwal)
+                            &larr; data diambil dinamis dari PostgreSQL lewat Prisma &amp; NestJS
                         </span>
                     </div>
 

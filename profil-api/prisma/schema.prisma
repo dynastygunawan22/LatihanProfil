@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Jadwal {
+  id         Int      @id @default(autoincrement())
+  hari       String   @db.VarChar(20)
+  mataKuliah String   @db.VarChar(120)
+  jam        String   @db.VarChar(30)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Kombinasi hari dan jam unik agar jadwal kuliah tidak bentrok
+  @@unique([hari, jam])
+}
